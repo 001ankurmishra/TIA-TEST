@@ -1,0 +1,22 @@
+asyncapi: 2.6.0
+info:
+  title: Payments Events
+  version: 1.0.0
+channels:
+  payments.charged:
+    publish:
+      operationId: publishPaymentCharged
+      message:
+        name: PaymentCharged
+        payload:
+          type: object
+          required: [payment_id, order_id, amount_cents, status]
+          properties:
+            payment_id:
+              type: string
+            order_id:
+              type: string
+            amount_cents:
+              type: integer
+            status:
+              type: string

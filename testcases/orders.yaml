@@ -1,0 +1,18 @@
+- id: TC-ORD-001
+  title: Create order charges payment and returns total with tax
+  endpoint: POST /orders
+  steps:
+    - Submit valid customer_id and subtotal_cents
+    - Verify 201 response with total_cents and payment_id
+- id: TC-ORD-002
+  title: Duplicate payment returns 409 conflict
+  endpoint: POST /payments/charge
+  steps:
+    - Charge same order_id twice
+    - Verify second call returns 409
+- id: TC-ORD-003
+  title: Delete order marks status as cancelled
+  endpoint: DELETE /orders/{order_id}
+  steps:
+    - Create order
+    - Call DELETE /orders/{order_id} and verify GET returns cancelled
