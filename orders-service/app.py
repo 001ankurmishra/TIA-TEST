@@ -11,12 +11,14 @@ ORDERS = {}
 class OrderIn(BaseModel):
     customer_id: str
     subtotal_cents: int
+    currency: str
 
 
 class OrderOut(BaseModel):
     id: str
     customer_id: str
-    total_cents: int
+    amount_cents: int
+    currency: str
     payment_id: str
 
 
@@ -31,7 +33,7 @@ def create_order(body: OrderIn):
     oid = f"ord_{len(ORDERS) + 1}"
     total = body.subtotal_cents
     pay_id = charge_payment(oid, total)
-    ORDERS[oid] = {"id": oid, "customer_id": body.customer_id, "total_cents": total, "payment_id": pay_id}
+    ORDERS[oid] = {"id": oid, "customer_id": body.customer_id, "amount_cents": total, "currency": body.currency, "payment_id": pay_id}
     return ORDERS[oid]
 
 
