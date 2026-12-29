@@ -1,0 +1,4 @@
+service: payments-service
+owner: payments-team
+hosts:
+  payments.internal: payments-service

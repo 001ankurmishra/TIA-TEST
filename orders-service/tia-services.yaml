@@ -1,0 +1,7 @@
+service: orders-service
+owner: checkout-team
+database: orders_db
+config_keys:
+  PAYMENTS_BASE_URL: payments-service
+hosts:
+  payments.internal: payments-service
