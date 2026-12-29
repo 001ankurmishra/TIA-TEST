@@ -1,15 +1,16 @@
-# TIA-TEST
+# TIA-TEST (Simple Edition)
 
-Multi-service sandbox repository designed to exercise **TIA (Technical Impact Analysis)** end-to-end:
+A tiny repo to test **TIA** easily:
 
-| Folder | What it tests in TIA |
-|---|---|
-| `tia-services.yaml` | Service identity, ownership, criticality, and `R4` service map (`config_keys` / `hosts`) |
-| `orders-service/` | FastAPI endpoints, Pydantic schemas, outbound HTTP call to `payments-service`, env vars, SQLAlchemy ORM, SQL migrations, OpenAPI spec (with intentional drift for `/spec-check`), pytest tests |
-| `payments-service/` | Target REST service called by `orders-service`, AsyncAPI event (`payments.charged`), env var, pytest tests |
-| `web-client/` | TypeScript API client (`fetch`) consuming `/orders` + React UI page with labels and `data-testid` locators |
-| `testcases/orders.yaml` | Written manual test cases for coverage analysis |
+- `tia-services.yaml` — tells TIA which env var (`PAYMENTS_BASE_URL`) points to `payments-service`
+- `orders-service/app.py` — `POST /orders` and `GET /orders/{order_id}`, calls `payments-service`
+- `orders-service/models.py` + `migrations/001_init.sql` — simple `orders` table
+- `orders-service/openapi.yaml` — OpenAPI spec with 1 missing endpoint (`/orders/{order_id}/receipt`) for `/spec-check`
+- `orders-service/tests/test_orders.py` — 2 simple tests
+- `payments-service/app.py` — `POST /payments/charge`
+- `payments-service/tests/test_payments.py` — 1 simple test
+- `web-client/ordersClient.ts` — frontend `fetch` calling `POST /orders`
 
-## Branches for Impact Analysis
-- `main` — baseline landscape
-- `feat/breaking-order-change` — breaking REST contract change (`total_cents` → `amount_cents`, new required `currency`), new SQL migration (`002_order_currency.sql`), and new env var (`ORDER_AUDIT_ENABLED`)
+## Branches
+- `main` — normal working code
+- `feat/breaking-order-change` — renames `total_cents` → `amount_cents`, requires `currency`, adds a SQL column

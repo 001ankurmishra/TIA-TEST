@@ -1,6 +1,5 @@
 service: orders-platform
 owner: checkout-team
-criticality: high
 database: orders_db
 config_keys:
   PAYMENTS_BASE_URL: payments-service
